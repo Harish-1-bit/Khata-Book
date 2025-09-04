@@ -1,8 +1,17 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
+import TransContext from "../context/TransContext";
 
-const Modal = ({ edit, modalOpen, handleModal, add, update }) => {
+const Modal = () => {
+
+
+  const {edit} =useContext(TransContext)
+  const {modalOpen} =useContext(TransContext)
+  const {handleModal} =useContext(TransContext)
+  const {update} =useContext(TransContext)
   const [detail, setDetail] = useState("");
   const [amount, setAmount] = useState();
+  const {add}=useContext(TransContext)
+  const {trans}=useContext(TransContext)
 
   const handle = (event) => {
     event.preventDefault();

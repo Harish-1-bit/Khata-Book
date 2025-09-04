@@ -1,6 +1,8 @@
-import React from 'react'
+import React, { useContext } from 'react'
+import TransContext from '../context/TransContext'
 
-const Confirm = ({confirm,remove,trans,id, handleConfirm}) => {
+const Confirm = () => {
+  const {confirm,remove,trans,id, handleConfirm}=useContext(TransContext)
   return (
     <div 
     className={

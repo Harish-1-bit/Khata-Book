@@ -1,7 +1,10 @@
-import React from "react";
+import React, { useContext } from "react";
 import { FaEdit, FaTrash } from "react-icons/fa";
+import TransContext from "../context/TransContext";
 
-const ListItem = ({ trans, remove, edittrans, handleConfirm }) => {
+const ListItem = ({trans}) => {
+  const { remove, edittrans, handleConfirm,} = useContext(TransContext);
+
   return (
     <li className="relative border border-gray-300 p-4 rounded-lg shadow-md my-5">
       <p className="text-xs my-2 text-gray-400">Transaction id : {trans.id}</p>

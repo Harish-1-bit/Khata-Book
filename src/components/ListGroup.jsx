@@ -1,7 +1,10 @@
-import React from "react";
+import React, { useContext } from "react";
 import ListItem from "./ListItem";
+import TransContext from "../context/TransContext";
 
-const ListGroup = ({ remove, trans, edittrans, handleConfirm }) => {
+const ListGroup = () => {
+
+  const {trans} =useContext(TransContext)
   return (
     <ul className="mt-8">
       {trans.map((trans) => {
@@ -9,9 +12,6 @@ const ListGroup = ({ remove, trans, edittrans, handleConfirm }) => {
           <ListItem
             key={trans.id}
             trans={trans}
-            remove={remove}
-            edittrans={edittrans}
-            handleConfirm={handleConfirm}
           />
         );
       })}
