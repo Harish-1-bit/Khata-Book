@@ -6,7 +6,7 @@ const DashBoard = () => {
 
   const { trans } = useContext(TransContext);
   const Income = trans.filter((tran) => tran.amount > 0).reduce((a, c) => a + c.amount, 0);
-  const expance = trans.filter((tran) => tran.amount < 0).reduce((a, c) => a + c.amount, 0);
+  const expance = trans.filter((tran) => tran.amount < 0).reduce((a, c) => a + c.amount*-1, 0);
   const balance = trans.reduce((a, c) => a + c.amount, 0);
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">

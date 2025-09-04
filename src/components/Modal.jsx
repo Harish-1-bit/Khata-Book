@@ -1,17 +1,13 @@
 import React, { useState, useEffect, useContext } from "react";
 import TransContext from "../context/TransContext";
+import { GiHidden } from "react-icons/gi";
 
 const Modal = () => {
 
 
-  const {edit} =useContext(TransContext)
-  const {modalOpen} =useContext(TransContext)
-  const {handleModal} =useContext(TransContext)
-  const {update} =useContext(TransContext)
+  const {edit, modalOpen, handleModal, update,add,trans,handleConfirm ,confirm} =useContext(TransContext)
   const [detail, setDetail] = useState("");
   const [amount, setAmount] = useState();
-  const {add}=useContext(TransContext)
-  const {trans}=useContext(TransContext)
 
   const handle = (event) => {
     event.preventDefault();
@@ -33,7 +29,7 @@ const Modal = () => {
     <div
       className={
         modalOpen
-          ? "absolute flex p-6 items-center justify-center mt-12 my-6 w-full top-0 z-30 min-h-screen"
+          ? confirm?"hidden":"absolute flex p-6 items-center justify-center mt-12 my-6 w-full top-0 z-30 min-h-screen"
           : "hidden"
       }
     >

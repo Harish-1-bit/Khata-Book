@@ -9,11 +9,11 @@ export const TransProvider = ({ children }) => {
 
 
 
-        const [modalOpen, setModalOpen] = useState(false);
+        
      
         const [id,setId]=useState("")
         
-          const [confirm, setConfirm] = useState(false);
+        
           
   const [edit, setEdit] = useState({
     trans: {},
@@ -21,33 +21,32 @@ export const TransProvider = ({ children }) => {
   });
 
 
-const [trans, setTrans] = useState([
-  {
-    id: 1,
-    detail: "Sample Transaction",
-    amount: 1000,
-  },
-]);
+const [trans, setTrans] = useState([]);
 
 
 
   const add = (text) => {
-    setTrans([text, ...trans]);
+      setTrans([text, ...trans]);
   };
 
 
-
+const [modalOpen, setModalOpen] = useState(false);
 
   const handleModal = () => {
-    setModalOpen(modalOpen ? false : true);
+    setTimeout(() => {
+      setModalOpen(modalOpen ? false : true);
+    }, 50);
   };
 
 
-
+  const [confirm, setConfirm] = useState(false);
 
   const handleConfirm = (id) => {
-    setConfirm(confirm ? false : true);
+    setTimeout(() => {
+      setConfirm(confirm ? false : true);
+    handleModal()
     setId(id)
+    }, 50);
   };
 
 
